@@ -1,26 +1,272 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* ============================================================
+   GIGS+ Design System
+   Ported from Stitch design exports (DESIGN.md)
+   ============================================================ */
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* --- Color Tokens (Material Design 3 inspired) --- */
+  --color-primary: #B2211A;
+  --color-primary-container: #D63B30;
+  --color-on-primary: #FFFFFF;
+  --color-on-primary-container: #FFFBFF;
+  --color-inverse-primary: #FFB4AA;
+
+  --color-secondary: #5F5E5E;
+  --color-secondary-container: #E4E2E1;
+  --color-on-secondary: #FFFFFF;
+  --color-on-secondary-container: #656464;
+  --color-on-secondary-fixed-variant: #474746;
+
+  --color-tertiary: #805200;
+  --color-tertiary-container: #A16900;
+  --color-on-tertiary: #FFFFFF;
+  --color-on-tertiary-container: #FFFBFF;
+  --color-tertiary-fixed: #FFDDB4;
+  --color-on-tertiary-fixed: #291800;
+
+  --color-error: #BA1A1A;
+  --color-on-error: #FFFFFF;
+  --color-error-container: #FFDAD6;
+  --color-on-error-container: #93000A;
+
+  --color-surface: #F9F9F9;
+  --color-surface-dim: #DADADA;
+  --color-surface-bright: #F9F9F9;
+  --color-surface-container-lowest: #FFFFFF;
+  --color-surface-container-low: #F3F3F3;
+  --color-surface-container: #EEEEEE;
+  --color-surface-container-high: #E8E8E8;
+  --color-surface-container-highest: #E2E2E2;
+  --color-surface-tint: #B6231D;
+  --color-surface-variant: #E2E2E2;
+
+  --color-on-surface: #1A1C1C;
+  --color-on-surface-variant: #5A403D;
+  --color-inverse-surface: #2F3131;
+  --color-inverse-on-surface: #F0F1F1;
+  --color-on-background: #1A1C1C;
+  --color-background: #F9F9F9;
+
+  --color-outline: #8F706C;
+  --color-outline-variant: #E3BEB9;
+
+  --color-primary-fixed: #FFDAD5;
+  --color-primary-fixed-dim: #FFB4AA;
+  --color-on-primary-fixed: #410001;
+  --color-on-primary-fixed-variant: #930107;
+
+  --color-secondary-fixed: #E4E2E1;
+  --color-secondary-fixed-dim: #C8C6C5;
+  --color-on-secondary-fixed: #1B1C1C;
+
+  --color-tertiary-fixed-dim: #FFB955;
+  --color-on-tertiary-fixed-variant: #633F00;
+
+  /* --- Semantic Colors --- */
+  --color-hire-red: #E8483B;
+  --color-gold-rating: #F5A623;
+  --color-success: #16A34A;
+  --color-success-light: #DCFCE7;
+
+  /* --- Typography --- */
+  --font-display: "DM Sans", sans-serif;
+  --font-body: "DM Sans", sans-serif;
+  --font-label: "Inter", sans-serif;
+  --font-hindi: "Noto Sans Devanagari", sans-serif;
+
+  /* --- Spacing --- */
+  --spacing-sidebar: 260px;
+  --spacing-container-max: 1440px;
+  --spacing-gutter: 20px;
+  --spacing-margin-mobile: 16px;
+  --spacing-margin-desktop: 40px;
+
+  /* --- Border Radius --- */
+  --radius-sm: 0.25rem;
+  --radius-default: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  --radius-full: 9999px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ============================================================
+   Base Styles
+   ============================================================ */
+
+* {
+  box-sizing: border-box;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body);
+  background-color: var(--color-background);
+  color: var(--color-on-surface);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ============================================================
+   Material Symbols
+   ============================================================ */
+
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+.material-symbols-outlined.filled {
+  font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+/* ============================================================
+   Custom Utility Classes
+   ============================================================ */
+
+/* Scrollbar hide */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Glassmorphism header */
+.glass-header {
+  background: rgba(249, 249, 249, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Worker card micro-interaction */
+.worker-card {
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+}
+
+.worker-card:hover {
+  transform: scale(1.02);
+  box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+/* Card shadows */
+.shadow-card {
+  box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+.shadow-card-hover {
+  box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+.shadow-modal {
+  box-shadow: 0px 20px 60px rgba(0, 0, 0, 0.15);
+}
+
+/* Availability pulse */
+@keyframes availability-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.pulse-green {
+  animation: availability-pulse 2s ease-in-out infinite;
+}
+
+/* Page transition */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.4s ease-out forwards;
+}
+
+/* Skeleton loading */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: var(--radius-default);
+}
+
+/* Status badge colors */
+.badge-available {
+  background: rgba(22, 163, 74, 0.1);
+  color: #16A34A;
+}
+
+.badge-verified {
+  background: rgba(178, 33, 26, 0.1);
+  color: #B2211A;
+}
+
+.badge-top-pro {
+  background: var(--color-tertiary-fixed);
+  color: var(--color-on-tertiary-fixed);
+}
+
+/* Red gradient card (earnings) */
+.gradient-red {
+  background: linear-gradient(135deg, #B2211A 0%, #D63B30 50%, #E8483B 100%);
+}
+
+/* Timeline connector */
+.timeline-connector {
+  position: relative;
+}
+
+.timeline-connector::after {
+  content: '';
+  position: absolute;
+  left: 15px;
+  top: 36px;
+  bottom: -8px;
+  width: 2px;
+  background-color: var(--color-surface-container-high);
+}
+
+.timeline-connector.active::after {
+  background-color: var(--color-primary);
+}
+
+.timeline-connector.completed::after {
+  background-color: var(--color-primary);
+}
+
+.timeline-connector:last-child::after {
+  display: none;
+}
+
+/* Active nav indicator */
+.nav-active {
+  border-right: 4px solid var(--color-primary);
+  background-color: rgba(178, 33, 26, 0.08);
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+/* Smooth scroll */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Focus styles */
+*:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* Selection color */
+::selection {
+  background-color: var(--color-primary-fixed);
+  color: var(--color-on-primary-fixed);
 }
