@@ -6,15 +6,28 @@ import WorkerCard from '@/components/cards/WorkerCard';
 import { CATEGORIES } from '@/lib/constants';
 import Link from 'next/link';
 import { useWorkers } from '@/hooks/useWorkers';
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 
 export default function HomePage() {
-  const { workers, loading } = useWorkers();
+  const [activeCategory, setActiveCategory] = useState(null);
+  const { workers, loading } = useWorkers(activeCategory ? { category: activeCategory } : {});
 
   // Take top 4 workers for the horizontal scroll
   const topRated = useMemo(() => {
     return [...workers].sort((a, b) => b.rating - a.rating).slice(0, 4);
   }, [workers]);
+
+  const displayCategory = activeCategory 
+    ? CATEGORIES.find(c => c.id === activeCategory)?.name 
+    : '';
+
+  const topRatedTitle = displayCategory 
+    ? `Top rated ${displayCategory}${displayCategory.endsWith('Staff') || displayCategory.endsWith('Security') || displayCategory.endsWith('Laundry') ? '' : 's'} near you`
+    : 'Top rated near you';
+
+  const allProsTitle = displayCategory 
+    ? `All ${displayCategory}${displayCategory.endsWith('Staff') || displayCategory.endsWith('Security') || displayCategory.endsWith('Laundry') ? '' : 's'}`
+    : 'All Professionals';
 
   return (
     <AppShell>
@@ -22,7 +35,14 @@ export default function HomePage() {
       <section className="py-6 overflow-hidden">
         <div className="flex gap-5 px-4 md:px-10 overflow-x-auto no-scrollbar pb-4">
           {CATEGORIES.slice(0, 8).map(category => (
-            <CategoryCircle key={category.id} category={category} />
+            <CategoryCircle 
+              key={category.id} 
+              category={category} 
+              isActive={activeCategory === category.id}
+              onClick={(id) => {
+                setActiveCategory(prev => prev === id ? null : id);
+              }}
+            />
           ))}
         </div>
       </section>
@@ -31,7 +51,7 @@ export default function HomePage() {
       <section className="mb-6">
         <div className="flex justify-between items-center px-4 md:px-10 mb-4">
           <h2 className="text-[24px] md:text-[32px] font-bold text-on-surface" style={{ fontFamily: 'var(--font-display)' }}>
-            Top rated near you
+            {topRatedTitle}
           </h2>
           <Link href="/search?sort=rating" className="text-primary font-bold hover:underline text-[16px]">
             View All
@@ -57,7 +77,7 @@ export default function HomePage() {
       <section className="px-4 md:px-10 mb-6">
         <div className="flex justify-between items-center mb-6">
           <h2 className="text-[24px] md:text-[32px] font-bold text-on-surface" style={{ fontFamily: 'var(--font-display)' }}>
-            All Professionals
+            {allProsTitle}
           </h2>
           <div className="flex items-center gap-2 hidden sm:flex">
             <Link 
